@@ -37,9 +37,10 @@ for t, (path, raw, head, fixed) in TABLES.items():
             if v and v[0] != ":":
                 V[t, geo][p.strip()] = float(v[0])
 got = {g for t, g in V if t == "all_food" and V[t, g]}; assert got == set(GEO) | LEFT_OUT, ("countries changed", got ^ (set(GEO) | LEFT_OUT))
-num = lambda m: int(m[:4]) * 12 + int(m[5:]); rows = []
+# an early estimate may cover some products only: stop at the last month for which the EU has them all
+end = min(max(V[t, "EU27_2020"]) for t in PRODUCTS.values()); num = lambda m: int(m[:4]) * 12 + int(m[5:]); rows = []
 for g, (code, name) in sorted(GEO.items(), key=lambda t: (t[1][0] not in ("EU27", "EA21"), t[1][1])):
-    k = sorted(m for m in V["all_food", g] if m >= "2017-01"); X = {}
+    k = sorted(m for m in V["all_food", g] if "2017-01" <= m <= end); X = {}
     assert k[0] == "2017-01" and num(k[-1]) - num(k[0]) == len(k) - 1, ("month missing", g)
     if live: assert (datetime.date.today() - datetime.date.fromisoformat(k[-1] + "-01")).days <= (100 if code in ("EU27", "EA21", "DE", "FR", "IT", "ES", "PL") else 200), ("source has stopped", g, k[-1])
     for t in PRODUCTS.values():   # set the average of 2019 to 100

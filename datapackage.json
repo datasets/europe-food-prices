@@ -100,7 +100,7 @@
           {
             "name": "whole_milk",
             "type": "number",
-            "description": "Whole milk. Blank for Finland, Latvia, Malta, Norway and Sweden. Price index, average of 2019 = 100."
+            "description": "Whole milk, raw milk included. Blank for Finland, Latvia, Malta, Norway and Sweden. Price index, average of 2019 = 100."
           },
           {
             "name": "cheese",
@@ -150,7 +150,7 @@
           {
             "name": "coffee",
             "type": "number",
-            "description": "Coffee and coffee substitutes. Price index, average of 2019 = 100."
+            "description": "Coffee and coffee substitutes. Not part of all food. Price index, average of 2019 = 100."
           }
         ]
       }
@@ -160,7 +160,7 @@
     {
       "name": "by-product",
       "title": "Eggs, chocolate and coffee have gone up most in the EU since 2019",
-      "description": "Change in shop prices in the EU from the average of 2019 to November 2026. Not adjusted for general inflation.",
+      "description": "Change in shop prices in the EU from the average of 2019 to November 2026. Not adjusted for general inflation. Potatoes are cheap in autumn: against November 2019 they are up 28%.",
       "resources": [
         "monthly"
       ],

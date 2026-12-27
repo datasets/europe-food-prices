@@ -2,7 +2,7 @@
 title: "Food Prices by European Country and Product, Monthly"
 url: https://datahub.io/core/europe-food-prices
 image: chart.png
-alt: Bar chart of the change in EU shop prices from 2019 to November 2026 by product. Eggs are up 63%, chocolate 59%, coffee 55%, all food 40%, butter 23%, potatoes 21%. Source, Eurostat.
+alt: Bar chart of the change in EU shop prices from 2019 to November 2026 by product. Eggs are up 63%, chocolate 59%, coffee 55%, all food 40%, butter 23%. Source, Eurostat.
 utm_campaign: europe_food_prices
 factcheck: independent agent, 27 December 2026
 ---
