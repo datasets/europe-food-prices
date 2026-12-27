@@ -246,7 +246,7 @@
                 "axis": {
                   "title": "",
                   "labelFontSize": 13,
-                  "labelLimit": 160,
+                  "labelLimit": 190,
                   "ticks": false,
                   "domain": false,
                   "labelOverlap": false
@@ -263,7 +263,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    75
+                    86
                   ]
                 }
               },
@@ -322,7 +322,7 @@
                 "axis": {
                   "title": "",
                   "labelFontSize": 13,
-                  "labelLimit": 160,
+                  "labelLimit": 190,
                   "ticks": false,
                   "domain": false,
                   "labelOverlap": false
@@ -339,7 +339,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    75
+                    86
                   ]
                 }
               },
@@ -453,7 +453,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    86
+                    96
                   ]
                 }
               },
@@ -548,7 +548,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    86
+                    96
                   ]
                 }
               },

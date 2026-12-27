@@ -4,7 +4,7 @@ Food in the EU costs 40% more than in 2019, and eggs cost 63% more. This dataset
 
 - **Eggs, chocolate and coffee have gone up most in the EU**, by 63%, 59% and 55%.
 - **Butter has come back down.** It is 19% below its peak in January 2025, though still 23% above 2019.
-- **Potatoes and pasta have gone up least after butter**, by 21% and 30%.
+- **Potatoes have gone up least**, by 21%, then butter and pasta, by 23% and 30%.
 - **Food is up 72% in Hungary, 42% in Germany, 29% in France** and only 4% in Switzerland.
 - **Coffee has more than doubled in Finland and Sweden**, and eggs in Slovakia, Montenegro and Bulgaria.
 
