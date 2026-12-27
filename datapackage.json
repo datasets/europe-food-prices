@@ -1,0 +1,565 @@
+{
+  "name": "europe-food-prices",
+  "title": "Food Prices by European Country and Product, Monthly",
+  "description": "Food in the EU costs 40% more than in 2019. Eggs are up 63%, butter 23%. In Switzerland food is up only 4%. Prices of eggs, coffee, bread, meat, milk and ten more products in 35 European countries, month by month since 2017.",
+  "keywords": [
+    "food prices Europe",
+    "egg prices",
+    "coffee prices",
+    "butter price",
+    "food inflation",
+    "grocery prices",
+    "cost of living",
+    "Eurostat"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Harmonised index of consumer prices, monthly index (prc_hicp_minr)",
+      "path": "https://doi.org/10.2908/PRC_HICP_MINR"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 100,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": [
+            "month",
+            "country_code"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "Food prices by month, country and product",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter country code (GR for Greece). EU27 is the European Union, EA21 the euro area with its 21 members."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area."
+          },
+          {
+            "name": "all_food",
+            "type": "number",
+            "description": "All food, without drinks. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "bread_and_bakery",
+            "type": "number",
+            "description": "Bread and other bakery products. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "pasta",
+            "type": "number",
+            "description": "Pasta, noodles and couscous. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "fresh_meat",
+            "type": "number",
+            "description": "Meat, fresh, chilled or frozen. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "fresh_fish",
+            "type": "number",
+            "description": "Fish, fresh, chilled or frozen. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "whole_milk",
+            "type": "number",
+            "description": "Whole milk. Blank for Finland, Latvia, Malta, Norway and Sweden. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "cheese",
+            "type": "number",
+            "description": "Cheese. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "eggs",
+            "type": "number",
+            "description": "Eggs. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "butter",
+            "type": "number",
+            "description": "Butter and other fats made from milk. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "vegetable_oils",
+            "type": "number",
+            "description": "Vegetable oils, olive oil included. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "fruit_and_nuts",
+            "type": "number",
+            "description": "Fruit and nuts. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "vegetables",
+            "type": "number",
+            "description": "Vegetables, potatoes and pulses. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "potatoes",
+            "type": "number",
+            "description": "Potatoes and other tubers. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "sugar",
+            "type": "number",
+            "description": "Cane and beet sugar. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "chocolate",
+            "type": "number",
+            "description": "Chocolate and other cocoa products. Price index, average of 2019 = 100."
+          },
+          {
+            "name": "coffee",
+            "type": "number",
+            "description": "Coffee and coffee substitutes. Price index, average of 2019 = 100."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "by-product",
+      "title": "Eggs, chocolate and coffee have gone up most in the EU since 2019",
+      "description": "Change in shop prices in the EU from the average of 2019 to November 2026. Not adjusted for general inflation.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 420,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? utcFormat(datum.month,'%Y-%m-%d') : toString(datum.month)",
+            "as": "day"
+          },
+          {
+            "filter": "datum.day == '2026-11-01' && datum.country_code == 'EU27'"
+          },
+          {
+            "fold": [
+              "all_food",
+              "bread_and_bakery",
+              "pasta",
+              "fresh_meat",
+              "fresh_fish",
+              "whole_milk",
+              "cheese",
+              "eggs",
+              "butter",
+              "vegetable_oils",
+              "fruit_and_nuts",
+              "vegetables",
+              "potatoes",
+              "sugar",
+              "chocolate",
+              "coffee"
+            ],
+            "as": [
+              "p",
+              "v"
+            ]
+          },
+          {
+            "calculate": "{\"all_food\": \"All food\", \"bread_and_bakery\": \"Bread and bakery\", \"pasta\": \"Pasta\", \"fresh_meat\": \"Fresh meat\", \"fresh_fish\": \"Fresh fish\", \"whole_milk\": \"Whole milk\", \"cheese\": \"Cheese\", \"eggs\": \"Eggs\", \"butter\": \"Butter\", \"vegetable_oils\": \"Vegetable oils\", \"fruit_and_nuts\": \"Fruit and nuts\", \"vegetables\": \"Vegetables\", \"potatoes\": \"Potatoes\", \"sugar\": \"Sugar\", \"chocolate\": \"Chocolate\", \"coffee\": \"Coffee\"}[datum.p]",
+            "as": "product"
+          },
+          {
+            "calculate": "toNumber(datum.v)-100",
+            "as": "ch"
+          },
+          {
+            "calculate": "'+' + format(datum.ch,'.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "product",
+                "type": "nominal",
+                "sort": [
+                  "Eggs",
+                  "Chocolate",
+                  "Coffee",
+                  "Sugar",
+                  "Whole milk",
+                  "Fresh meat",
+                  "Bread and bakery",
+                  "Vegetable oils",
+                  "Fruit and nuts",
+                  "Fresh fish",
+                  "Vegetables",
+                  "All food",
+                  "Cheese",
+                  "Pasta",
+                  "Butter",
+                  "Potatoes"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 13,
+                  "labelLimit": 160,
+                  "ticks": false,
+                  "domain": false,
+                  "labelOverlap": false
+                }
+              },
+              "x": {
+                "field": "ch",
+                "type": "quantitative",
+                "axis": {
+                  "title": "% change since 2019",
+                  "tickCount": 4,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    75
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.p == 'all_food'",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "product",
+                  "type": "nominal",
+                  "title": "Product"
+                },
+                {
+                  "field": "lab",
+                  "type": "nominal",
+                  "title": "Change since 2019"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "product",
+                "type": "nominal",
+                "sort": [
+                  "Eggs",
+                  "Chocolate",
+                  "Coffee",
+                  "Sugar",
+                  "Whole milk",
+                  "Fresh meat",
+                  "Bread and bakery",
+                  "Vegetable oils",
+                  "Fruit and nuts",
+                  "Fresh fish",
+                  "Vegetables",
+                  "All food",
+                  "Cheese",
+                  "Pasta",
+                  "Butter",
+                  "Potatoes"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 13,
+                  "labelLimit": 160,
+                  "ticks": false,
+                  "domain": false,
+                  "labelOverlap": false
+                }
+              },
+              "x": {
+                "field": "ch",
+                "type": "quantitative",
+                "axis": {
+                  "title": "% change since 2019",
+                  "tickCount": 4,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    75
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-country",
+      "title": "Food is up 72% in Hungary since 2019, and 4% in Switzerland",
+      "description": "Change in food prices from the average of 2019 to November 2026, in each country's own currency. Turkey is left out: prices there are about 13 times those of 2019.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 640,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? utcFormat(datum.month,'%Y-%m-%d') : toString(datum.month)",
+            "as": "day"
+          },
+          {
+            "filter": "datum.day == '2026-11-01' && indexof([\"EA21\", \"TR\"], datum.country_code) < 0"
+          },
+          {
+            "calculate": "toNumber(datum.all_food)-100",
+            "as": "ch"
+          },
+          {
+            "calculate": "replace('+' + format(abs(datum.ch),'.0f'),'-','−') + '%'",
+            "as": "lab"
+          },
+          {
+            "calculate": "max(datum.ch,0)",
+            "as": "pos"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": [
+                  "Hungary",
+                  "Bulgaria",
+                  "Romania",
+                  "Serbia",
+                  "North Macedonia",
+                  "Estonia",
+                  "Montenegro",
+                  "Lithuania",
+                  "Poland",
+                  "Iceland",
+                  "Latvia",
+                  "Croatia",
+                  "Slovakia",
+                  "Malta",
+                  "Albania",
+                  "Germany",
+                  "Spain",
+                  "Greece",
+                  "Portugal",
+                  "European Union",
+                  "Slovenia",
+                  "Norway",
+                  "Czechia",
+                  "Italy",
+                  "Belgium",
+                  "Austria",
+                  "Cyprus",
+                  "Luxembourg",
+                  "Netherlands",
+                  "Denmark",
+                  "France",
+                  "Finland",
+                  "Sweden",
+                  "Ireland",
+                  "Switzerland"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 12,
+                  "labelLimit": 150,
+                  "ticks": false,
+                  "domain": false,
+                  "labelOverlap": false
+                }
+              },
+              "x": {
+                "field": "ch",
+                "type": "quantitative",
+                "axis": {
+                  "title": "% change since 2019",
+                  "tickCount": 4,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    86
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "indexof([\"Switzerland\", \"European Union\"], datum.country) >= 0",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "lab",
+                  "type": "nominal",
+                  "title": "% change since 2019"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": [
+                  "Hungary",
+                  "Bulgaria",
+                  "Romania",
+                  "Serbia",
+                  "North Macedonia",
+                  "Estonia",
+                  "Montenegro",
+                  "Lithuania",
+                  "Poland",
+                  "Iceland",
+                  "Latvia",
+                  "Croatia",
+                  "Slovakia",
+                  "Malta",
+                  "Albania",
+                  "Germany",
+                  "Spain",
+                  "Greece",
+                  "Portugal",
+                  "European Union",
+                  "Slovenia",
+                  "Norway",
+                  "Czechia",
+                  "Italy",
+                  "Belgium",
+                  "Austria",
+                  "Cyprus",
+                  "Luxembourg",
+                  "Netherlands",
+                  "Denmark",
+                  "France",
+                  "Finland",
+                  "Sweden",
+                  "Ireland",
+                  "Switzerland"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 12,
+                  "labelLimit": 150,
+                  "ticks": false,
+                  "domain": false,
+                  "labelOverlap": false
+                }
+              },
+              "x": {
+                "field": "pos",
+                "type": "quantitative",
+                "axis": {
+                  "title": "% change since 2019",
+                  "tickCount": 4,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    86
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
